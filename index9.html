@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpark - 95% Placement | 10K+ Interns Placed | Real Projects</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Your Brand Stylesheet - Enhanced */
+        :root {
+            --primary-cta: #FFC107;
+            --primary-cta-hover: #E0A800;
+            --heading-color: #111111;
+            --body-text-color: #444444;
+            --bg-white: #FFFFFF;
+            --section-bg: #F8F9FA;
+            --success-color: #28A745;
+            --warning-color: #FD7E14;
+            --error-color: #DC3545;
+        }
+
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--body-text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--heading-color);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+        }
+
+        /* Animations - Matching attachment style */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Hero Section - Matching attachment bold style */
+        .hero {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 193, 7, 0.2) 0%, transparent 50%);
+            opacity: 0.8;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-badge {
+            background: linear-gradient(45deg, var(--primary-cta), var(--primary-cta-hover));
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Cards - Domain style matching attachment */
+        .domain-card {
+            background: var(--bg-white);
+            border: none;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-cta), var(--primary-cta-hover), var(--success-color));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .domain-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .domain-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .domain-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-cta), var(--primary-cta-hover));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #000;
+            margin: 0 auto 25px;
+            box-shadow: 0 15px 35px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Buttons */
+        .btn-apply {
+            background: linear-gradient(45deg, var(--primary-cta), var(--primary-cta-hover));
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-apply:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 193, 7, 0.5);
+            color: #000;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 5px solid var(--primary-cta);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            font-size: 4rem;
+            color: var(--primary-cta);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--primary-cta), var(--primary-cta-hover));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.5);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+            color: #000;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .chatbot-panel {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: var(--bg-white);
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+            border: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        /* Footer - AdSense compliant */
+        footer {
+            background: linear-gradient(135deg, #111 0%, #222 100%);
+            color: #ccc;
+            padding: 80px 0 40px;
+        }
+
+        .footer-link {
+            color: #ccc !important;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-cta) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+                text-align: center;
+            }
+
+            .chatbot-panel {
+                width: 95vw;
+                right: 2.5vw;
+            }
+
+            .domain-card {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+    <style>
+        /* ================= HERO (Index1 → Index9 Merge) ================= */
+
+        /* Yellow token (already ho sakta hai, safe override) */
+        :root {
+            --yellow: #FFC107;
+        }
+
+        /* Hero base */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Lazy gradient bg */
+        .lazy-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all .8s cubic-bezier(.25, .46, .45, .94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Yellow CTA */
+        .btn-yellow {
+            background: linear-gradient(45deg, #FFC107, #FFD54F);
+            color: #000 !important;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 34px;
+            box-shadow: 0 12px 30px rgba(255, 193, 7, .45);
+            transition: .3s;
+        }
+
+        .btn-yellow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(255, 193, 7, .6);
+        }
+
+        /* Glass primary card */
+        .glass-primary {
+            background: rgba(255, 193, 7, .15);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 193, 7, .35);
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+        }
+
+        /* Floating effect */
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
+        /* Mobile tweak */
+        @media(max-width:768px) {
+            .hero {
+                text-align: center;
+                padding-top: 90px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 pulse" href="#" style="color: var(--primary-cta) !important;">
+                <i class="fas fa-bolt me-2"></i>InternSpark
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#domains">Domains</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero lazy-bg">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+
+                <!-- Left -->
+                <div class="col-lg-6">
+                    <div class="reveal">
+                        <h1 class="mb-4 text-white">
+                            Launch Your<br>
+                            <span style="color:var(--yellow)">Career Spark</span>
+                        </h1>
+
+                        <p class="lead fs-4 mb-4 opacity-95 text-white">
+                            Join 10K+ interns. 95% placement rate.
+                            Real projects with FAANG mentors.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 justify-content-lg-start justify-content-center">
+                            <a href="#apply" class="btn btn-yellow btn-lg">Start Now</a>
+                            <a href="#domains" class="btn btn-outline-light btn-lg px-4">
+                                19 Domains
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right -->
+                <div class="col-lg-6 text-center">
+                    <div class="glass-primary p-4 p-lg-5 mx-auto float" style="max-width:320px">
+                        <i class="fas fa-rocket fa-3x text-warning mb-3"></i>
+                        <h3 class="h4 fw-bold mb-1 text-white">6 Weeks</h3>
+                        <p class="mb-0 small opacity-90 text-white">
+                            Intensive Program
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Hero Section - Matching attachment style -->
+    <section id="home" class="hero text-white text-center position-relative">
+        <div class="container position-relative hero-content fade-in-up">
+            <div class="stats-badge mb-4">
+                <i class="fas fa-users"></i> Join 10K+ Interns Placed | 95% Placement Rate
+            </div>
+            <h1 class="display-3 fw-bold mb-4">Real Projects with<br><span class="text-warning">FAANG Mentors</span>
+            </h1>
+            <p class="lead fs-4 mb-5">Intensive Program • 19 Cutting-edge Domains • Live Projects • Limited Seats</p>
+            <div class="mb-5">
+                <a href="#domains" class="btn btn-apply btn-lg me-3 px-5">Apply in 60 Seconds</a>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="testimonial">
+                        <p class="mb-2 fw-bold fs-5">"Amazon in 2 months!"</p>
+                        <small class="text-muted">Priya S., Full Stack</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial">
+                        <p class="mb-2 fw-bold fs-5">"Google intern!"</p>
+                        <small class="text-muted">Rahul K., Data Analyst</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial">
+                        <p class="mb-2 fw-bold fs-5">"Best decision!"</p>
+                        <small class="text-muted">Anita R., AI Engineer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domains Section -->
+    <section id="domains" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5 fade-in-up">
+                <h2 class="display-5 fw-bold mb-4">Choose Your Domain</h2>
+                <p class="lead fs-4">19 Cutting-edge domains with live projects & guaranteed placements</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="domain-card fade-in-up">
+                        <div class="domain-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <span class="badge bg-warning text-dark fs-6 px-3 py-2 mb-3">High Demand</span>
+                        <h3 class="h4 fw-bold mb-3">Full Stack Developer</h3>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>React + Node.js + MongoDB</li>
+                            <li><i class="fas fa-check text-success me-2"></i>₹15K-25K Monthly Stipend</li>
+                            <li><i class="fas fa-check text-success me-2"></i>95% Placement Guarantee</li>
+                        </ul>
+                        <a href="#" class="btn btn-apply" data-bs-toggle="modal" data-bs-target="#applyModal">
+                            <i class="fas fa-rocket me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="domain-card fade-in-up">
+                        <div class="domain-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span class="badge bg-success fs-6 px-3 py-2 mb-3">Trending</span>
+                        <h3 class="h4 fw-bold mb-3">Data Analyst</h3>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>Python + SQL + Power BI</li>
+                            <li><i class="fas fa-check text-success me-2"></i>₹12K-20K Monthly Stipend</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Industry Certification</li>
+                        </ul>
+                        <a href="#" class="btn btn-apply" data-bs-toggle="modal" data-bs-target="#applyModal">
+                            <i class="fas fa-rocket me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="domain-card fade-in-up">
+                        <div class="domain-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span class="badge bg-primary fs-6 px-3 py-2 mb-3">New Launch</span>
+                        <h3 class="h4 fw-bold mb-3">AI Automation</h3>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>AI/ML + RPA + Selenium</li>
+                            <li><i class="fas fa-check text-success me-2"></i>₹18K-30K Monthly Stipend</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Pre-Placement Offers</li>
+                        </ul>
+                        <a href="#" class="btn btn-apply" data-bs-toggle="modal" data-bs-target="#applyModal">
+                            <i class="fas fa-rocket me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in-up">
+                <h2 class="display-5 fw-bold mb-4">Our IT Services</h2>
+                <p class="lead fs-4">Specialized training in cutting-edge technologies</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="text-center p-5 border border-light rounded-4 fade-in-up">
+                        <i class="fas fa-code fa-4x text-primary mb-4"></i>
+                        <h3 class="h3 fw-bold mb-3">Web Development</h3>
+                        <p>React, Node.js, Next.js, TypeScript</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-5 border border-light rounded-4 fade-in-up">
+                        <i class="fas fa-database fa-4x text-success mb-4"></i>
+                        <h3 class="h3 fw-bold mb-3">Data Analysis</h3>
+                        <p>Python, SQL, Power BI, Tableau</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-5 border border-light rounded-4 fade-in-up">
+                        <i class="fas fa-cogs fa-4x text-warning mb-4"></i>
+                        <h3 class="h3 fw-bold mb-3">Automations</h3>
+                        <p>AI/ML, RPA, Selenium, Zapier</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="fade-in-up">
+                        <span class="badge bg-warning text-dark fs-6 px-3 py-2 mb-4">Limited Seats Available</span>
+                        <h2 class="display-4 fw-bold mb-4">95% Get Placed in<br>Top Companies</h2>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="alert alert-success p-3 mb-3">
+                                    <i class="fas fa-award me-2"></i>FAANG Mentors
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="alert alert-warning p-3 mb-3">
+                                    <i class="fas fa-clock me-2"></i>Start in 7 Days
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#domains" class="btn btn-apply btn-lg px-5">Secure Your Spot</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        class="img-fluid rounded-4 shadow-lg fade-in-up" alt="InternSpark Success">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in-up">
+                <h2 class="display-5 fw-bold mb-4">Frequently Asked Questions</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 shadow-sm mb-3 rounded-3 overflow-hidden">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    Do I need prior experience?
+                                </button>
+                            </h3>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    No prior experience needed! Our programs start from basics and take you to advanced
+                                    levels with hands-on projects.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3 rounded-3 overflow-hidden">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What about stipend & placement?
+                                </button>
+                            </h3>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Monthly stipend ₹12K-30K + 95% placement guarantee with top companies. Pre-placement
+                                    offers available.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm rounded-3 overflow-hidden">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    How long is the program?
+                                </button>
+                            </h3>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    3-6 months intensive training with real projects. Most students get placed within
+                                    first 2 months.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-toggle pulse" id="chatToggle" title="AI Assistant">
+        <i class="fas fa-comments"></i>
+    </div>
+    <div class="chatbot-panel" id="chatPanel">
+        <div class="bg-warning text-dark p-4 rounded-top-4 fw-bold fs-5 border-bottom">
+            <i class="fas fa-robot me-2"></i>InternSpark AI
+        </div>
+        <div class="flex-grow-1 p-4 overflow-auto bg-light" id="chatMessages" style="max-height: 400px;">
+            <div class="mb-3 p-3 bg-white rounded-pill shadow-sm">
+                Hi! Ready to get placed? Ask me about domains, stipends, or application process! 🚀
+            </div>
+        </div>
+        <div class="p-4 border-top">
+            <div class="input-group">
+                <input type="text" class="form-control rounded-pill" id="chatInput"
+                    placeholder="Ask about internships...">
+                <button class="btn btn-warning rounded-pill px-4" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Modal -->
+    <div class="modal fade" id="applyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-0 bg-warning text-dark">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-rocket me-2"></i>Secure Your Internship (60 Seconds)
+                    </h5>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-success border-0 rounded-3 mb-4">
+                        <i class="fas fa-star me-2"></i>95% placement rate • Limited seats • Start in 7 days
+                    </div>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control rounded-pill" placeholder="Full Name *" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control rounded-pill" placeholder="Email *" required>
+                            </div>
+                            <div class="col-12">
+                                <select class="form-select rounded-pill" required>
+                                    <option value="">Choose Your Domain</option>
+                                    <option>Full Stack Developer</option>
+                                    <option>Data Analyst</option>
+                                    <option>AI Automation Engineer</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <input type="tel" class="form-control rounded-pill" placeholder="Phone (WhatsApp) *">
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control rounded-3" rows="3"
+                                    placeholder="Why InternSpark? (Optional)"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-success w-100 rounded-pill fw-bold fs-6 py-3">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Application
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AdSense-Compliant Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3 text-white">
+                        <i class="fas fa-bolt me-2 text-warning"></i>InternSpark
+                    </h5>
+                    <p class="mb-3">AI-Powered Internships • 95% Placement • 10K+ Success Stories</p>
+                    <div>
+                        <a href="#" class="me-3 text-warning"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="#" class="me-3 text-warning"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-warning"><i class="fab fa-whatsapp fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3 text-white">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="footer-link">Home</a></li>
+                        <li><a href="#domains" class="footer-link">Domains</a></li>
+                        <li><a href="#services" class="footer-link">Services</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3 text-white">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#about" class="footer-link">About</a></li>
+                        <li><a href="#faq" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3 text-white">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3 text-white">Contact</h6>
+                    <p class="mb-1">hello@internspark.com<br>+91 98765 43210</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center py-4">
+                <p class="mb-2">&copy; 2025 InternSpark. All rights reserved. |
+                    <a href="#" class="footer-link mx-2">Privacy Policy</a> |
+                    <a href="#" class="footer-link mx-2">Terms of Service</a> |
+                    <a href="#" class="footer-link mx-2">AdSense Policy Compliance</a>
+                </p>
+                <p>Made with ❤️ for future developers | GST: 27AAFCI3897K1ZA</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(anchor.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('shadow-lg', window.scrollY > 50);
+        });
+
+        // AI Chatbot
+        const chatToggle = document.getElementById('chatToggle');
+        const chatPanel = document.getElementById('chatPanel');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatToggle.addEventListener('click', () => {
+            chatPanel.style.display = chatPanel.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        function addMessage(text, isUser = false) {
+            const div = document.createElement('div');
+            div.className = `p-3 rounded-pill mb-3 shadow-sm ${isUser ? 'bg-warning text-dark ms-auto' : 'bg-white'}`;
+            div.textContent = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        const botResponses = {
+            'hi|hello|hey': '🚀 Welcome! Ready to get placed with 95% success rate?',
+            'domain|domains': 'We have 19 domains! Top ones: Full Stack, Data Analyst, AI Automation. Which interests you?',
+            'stipend': '💰 Stipend: ₹12K-30K/month + 95% get full-time offers!',
+            'apply|application': 'Click any "Apply Now" button! Takes 60 seconds. Limited seats available!',
+            'placement': '95% placement rate with FAANG mentors. Most placed in 2 months!',
+            'default': 'Tell me which domain interests you or ask about stipends/placements! 😊'
+        };
+
+        function getBotReply(message) {
+            const lower = message.toLowerCase();
+            for (let pattern in botResponses) {
+                if (new RegExp(pattern).test(lower)) return botResponses[pattern];
+            }
+            return botResponses.default;
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, true);
+            chatInput.value = '';
+            setTimeout(() => addMessage(getBotReply(text)), 1000);
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', e => e.key === 'Enter' && sendMessage());
+    </script>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add("active")
+            })
+        }, { threshold: .15 });
+
+        document.querySelectorAll(".reveal")
+            .forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>

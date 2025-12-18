@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="InternSpark - 19 Domain Internship Program. 95% placement rate. Real projects with FAANG mentors. Apply now!">
+    <meta name="keywords"
+        content="internship, tech internship, web development, data science, React, Python, placements">
+    <meta name="author" content="InternSpark">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ffc107">
+
+    <!-- PWA Manifest & Icons -->
+    <link rel="manifest" href="data:application/manifest+json,{
+        'name': 'InternSpark - Internship Program',
+        'short_name': 'InternSpark',
+        'description': 'Launch your tech career with hands-on internships',
+        'start_url': '/',
+        'display': 'standalone',
+        'background_color': '#0f0f0f',
+        'theme_color': '#ffc107',
+        'icons': [{
+            'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9Ijk2IiBmaWxsPSIjRkZDQTA3Ii8+CjxwYXRoIGQ9Ik0xMjAgMTI1QzEyMCAxMzUuNSAxMTIuNSAxNDMgMTAyIDE0M0gxMjBDMTEyLjUgMTQzIDEyMCAxMzUuNSAxMjAgMTI1WiIgZmlsbD0iIzAwMCIvPgo8L3N2Zz4K',
+            'sizes': '192x192',
+            'type': 'image/svg+xml'
+        }]
+    }">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9Ijk2IiBmaWxsPSIjRkZDQTA3Ii8+CjxwYXRoIGQ9Ik0xMjAgMTI1QzEyMCAxMzUuNSAxMTIuNSAxNDMgMTAyIDE0M0gxMjBDMTEyLjUgMTQzIDEyMCAxMzUuNSAxMjAgMTI1WiIgZmlsbD0iIzAwMCIvPgo8L3N2Zz4K">
+
+    <title>InternSpark - 19 Domains | 95% Placement | Apply Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print"
+        onload="this.media='all'">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"
+        media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"
+        media="print" onload="this.media='all'">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+
+
+    <style>
+        :root {
+            --yellow: #ffc107;
+            --black: #000;
+            --white: #fff;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f0f0f;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Critical CSS - Above the fold */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-primary {
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.25);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px rgba(255, 193, 7, 0.15);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--yellow), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations - Optimized */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Navbar - Optimized */
+        .navbar-custom {
+            background: rgba(0, 0, 0, 0.95) !important;
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--yellow) !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--yellow) !important;
+            background: rgba(255, 193, 7, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Hero - Critical */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(45deg, var(--yellow), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-yellow {
+            background: linear-gradient(45deg, var(--yellow), #ffeb3b);
+            border: none;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+            transition: all 0.3s ease;
+            color: var(--black) !important;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-yellow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 193, 7, 0.5);
+            color: var(--black) !important;
+        }
+
+        /* Domain Cards - Optimized */
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .domain-card {
+            height: 300px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 193, 7, 0.25);
+            border-color: rgba(255, 193, 7, 0.4);
+        }
+
+        .domain-icon {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .domain-card:hover .domain-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+        }
+
+        /* Form */
+        .form-control {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 193, 7, 0.08);
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.15);
+            color: #fff;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--yellow), #ffeb3b);
+            border: none;
+            border-radius: 50%;
+            color: var(--black);
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+            z-index: 10000;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 360px;
+            max-width: 90vw;
+            max-height: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            z-index: 10001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: rgba(255, 193, 7, 0.2);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: 350px;
+        }
+
+        .chat-input {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: #fff;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: rgba(255, 193, 7, 0.2);
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.bot {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(255, 193, 7, 0.5);
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chatbot {
+                right: 20px;
+                left: 20px;
+                width: auto;
+                bottom: 90px;
+            }
+
+            .hero {
+                padding-top: 90px;
+                text-align: center;
+            }
+
+            .domain-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1rem;
+            }
+
+            .domain-card {
+                height: 280px;
+                padding: 2rem 1.25rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .domain-card {
+                height: 260px;
+                padding: 1.75rem 1rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* AdSense Safe Areas */
+        .adsense-top {
+            min-height: 90px;
+        }
+
+        .adsense-bottom {
+            min-height: 250px;
+        }
+
+        /* Performance */
+        .lazy-bg {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Google AdSense Ready - Top -->
+    <div class="adsense-top d-none d-md-block"></div>
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" as="script">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-sparkles me-2"></i>InternSpark</a>
+            <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#domains">Domains</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#apply">Apply</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#chatbot" data-bs-toggle="modal">FAQ</a></li>
+                    <li class="nav-item"><a class="btn btn-warning px-4 py-1 fw-bold ms-2" href="#apply">Apply Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero lazy-bg">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6">
+                    <div class="reveal">
+                        <h1 class="mb-4">Launch Your<br><span style="color: var(--yellow);">Career Spark</span></h1>
+                        <p class="lead fs-4 mb-4 opacity-95">Join 10K+ interns. 95% placement rate. Real projects with
+                            FAANG mentors.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#apply" class="btn btn-yellow btn-lg">Start Now</a>
+                            <a href="#domains" class="btn btn-outline-light btn-lg px-4">19 Domains</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="glass-primary p-4 p-lg-5 mx-auto float" style="max-width: 320px;">
+                        <i class="fas fa-rocket fa-3x text-warning mb-3"></i>
+                        <h3 class="h4 fw-bold mb-1">6 Weeks</h3>
+                        <p class="mb-0 small opacity-90">Intensive Program</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Stats -->
+    <section class="py-5 bg-black bg-opacity-50">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-6 col-sm-3">
+                    <div class="glass p-3 h-100">
+                        <div class="h3 fw-bold text-warning mb-1">10K+</div><small>Interns</small>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="glass p-3 h-100">
+                        <div class="h3 fw-bold text-warning mb-1">500+</div><small>Companies</small>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="glass p-3 h-100">
+                        <div class="h3 fw-bold text-warning mb-1">95%</div><small>Placement</small>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="glass p-3 h-100">
+                        <div class="h3 fw-bold text-warning mb-1">₹5-15L</div><small>CTC</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domains -->
+    <section id="domains" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="section-title mb-3">Choose Your Domain</h2>
+                <p class="lead fs-5 opacity-90">19 cutting-edge domains with live projects</p>
+            </div>
+            <div class="domain-grid" id="domainsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Apply -->
+    <section id="apply" class="glass-primary py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5 reveal">
+                        <h2 class="section-title mb-3">Ready to Spark?</h2>
+                        <p class="lead fs-5 mb-0">Limited seats. Apply in 60 seconds.</p>
+                    </div>
+                    <form id="applyForm" class="row g-3">
+                        <div class="col-md-6"><input type="text" class="form-control" placeholder="Full Name *"
+                                required></div>
+                        <div class="col-md-6"><input type="email" class="form-control" placeholder="Email *" required>
+                        </div>
+                        <div class="col-md-6"><input type="tel" class="form-control" placeholder="Phone *" required>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-control" id="domainSelect" required>
+                                <option value="">Select Domain</option>
+                            </select>
+                        </div>
+                        <div class="col-12"><textarea class="form-control" rows="3" placeholder="Why InternSpark?"
+                                required></textarea></div>
+                        <div class="col-12 text-center">
+                            <button type="submit"
+                                class="btn btn-warning btn-lg px-5 py-3 fw-bold text-black fs-5 shadow-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Apply Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-black bg-opacity-75">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Success Stories</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass p-4 h-100 reveal">
+                        <div class="d-flex mb-3">
+                            <div class="bg-warning bg-opacity-20 rounded-circle p-2 me-3"><i
+                                    class="fas fa-user fa-lg text-warning"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Priya S.</h6>
+                                <div class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="opacity-90">"Amazon in 2 months!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass p-4 h-100 reveal">
+                        <div class="d-flex mb-3">
+                            <div class="bg-warning bg-opacity-20 rounded-circle p-2 me-3"><i
+                                    class="fas fa-user fa-lg text-warning"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Rahul P.</h6>
+                                <div class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="opacity-90">"Google intern!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass p-4 h-100 reveal">
+                        <div class="d-flex mb-3">
+                            <div class="bg-warning bg-opacity-20 rounded-circle p-2 me-3"><i
+                                    class="fas fa-user fa-lg text-warning"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Anika S.</h6>
+                                <div class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="opacity-90">"Best decision!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black bg-opacity-95">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3 text-warning"><i class="fas fa-sparkles me-2"></i>InternSpark</h5>
+                    <p class="opacity-75 mb-3 small">World-class internships. 95% placement.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <h6 class="fw-bold mb-3 small">Domains</h6>
+                    <div class="d-flex flex-column gap-1 small opacity-75">
+                        <span>Web Dev</span><span>Data Science</span><span>Mobile</span>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <h6 class="fw-bold mb-3 small">Company</h6>
+                    <div class="d-flex flex-column gap-1 small opacity-75">
+                        <span>About</span><span>Careers</span><span>Contact</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3 small">Contact</h6>
+                    <div class="opacity-75 small">hello@internspark.com<br>+91 98765 43210</div>
+                </div>
+            </div>
+            <hr class="my-3 opacity-25">
+            <div class="text-center opacity-50 small">© 2025 InternSpark</div>
+        </div>
+    </footer>
+
+    <!-- AdSense Ready - Bottom -->
+    <div class="adsense-bottom d-none d-md-block"></div>
+
+    <!-- AI Chatbot -->
+    <button class="chatbot-toggle" id="chatToggle" title="Ask AI">
+        <i class="fas fa-robot"></i>
+    </button>
+    <div class="chatbot" id="chatbot">
+        <div class="chat-header">
+            <div><i class="fas fa-robot me-2 text-warning"></i><strong>AI Assistant</strong></div>
+            <button class="btn-close btn-close-white" id="chatClose"></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">Hi! I'm here to help with your internship questions. What would you like to know?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask about domains, duration, placements...">
+            <button class="btn btn-warning px-3" id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,dmFyIGRhdGE9W107c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oKXt2YXIgZmlsZXM9W107Y2FjaGVzLm9wZW4oJ3ZzbC1jYWNoZScsJ3JlYWR3cml0ZScpLnRoZW4oZnVuY3Rpb24oY2FjaGUpe2NhY2hlLmFkZEFsTCgvLiwgZmlsZXMpO2NhY2hlLnB1dCgnLicsIGRhdGFbMF0pO3NlbGYuY2xvc2UoKTtyZXR1cm4gY2FjaGU7fSk7fSk7');
+        }
+
+        // Domain Data - Minified
+        const domains = [{ n: "Frontend Developer", i: "fa-code", c: "#ffc107" }, { n: "React.JS", i: "fa-react", c: "#61dafb" }, { n: "MERN Stack Developer", i: "fa-server", c: "#00d8ff" }, { n: "Python Developer", i: "fa-python", c: "#3776ab" }, { n: "C++/C Programming", i: "fa-cogs", c: "#a8b9cc" }, { n: "Java Developer", i: "fa-coffee", c: "#007396" }, { n: ".NET Developer", i: "fa-globe", c: "#512bd4" }, { n: "Data Analytics", i: "fa-chart-bar", c: "#f39c12" }, { n: "Business Analytics", i: "fa-chart-pie", c: "#e74c3c" }, { n: "Data Science", i: "fa-database", c: "#3498db" }, { n: "Artificial Intelligence", i: "fa-brain", c: "#9b59b6" }, { n: "Digital Marketing", i: "fa-bullhorn", c: "#e91e63" }, { n: "Machine Learning", i: "fa-robot", c: "#8e44ad" }, { n: "Cybersecurity", i: "fa-shield-alt", c: "#34495e" }, { n: "UX/UI Design", i: "fa-paint-brush", c: "#f39c12" }, { n: "Android Developer", i: "fa-android", c: "#3ddC84" }, { n: "VLSI", i: "fa-microchip", c: "#95a5a6" }, { n: "Embedded Systems", i: "fa-circuit-board", c: "#7f8c8d" }, { n: "Cloud Computing", i: "fa-cloud", c: "#3498db" }, { n: "DevOps", i: "fa-cubes", c: "#e67e22" }];
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generate domains
+            document.getElementById('domainsGrid').innerHTML = domains.map((d, i) => `
+                <div class="domain-card reveal" style="animation-delay:${i * .07}s">
+                    <div class="domain-icon" style="background:${d.c}20;color:${d.c}">
+                        <i class="fab ${d.i}"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">${d.n}</h5>
+                    <div class="small opacity-75 mb-3"><i class="fas fa-users text-warning me-1"></i>50+ Mentors</div>
+                    <button class="btn btn-outline-warning w-100 fw-bold explore-btn" data-domain="${d.n.toLowerCase().replace(/ /g, '-')}">Explore</button>
+                </div>
+            `).join('');
+
+            // Form domains
+            document.getElementById('domainSelect').innerHTML = '<option value="">Select Domain</option>' + domains.map(d => `<option value="${d.n.toLowerCase().replace(/ /g, '-')}">${d.n}</option>`).join('');
+
+            // Smooth scroll & Navbar
+            document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }) }));
+            window.addEventListener('scroll', () => { document.querySelector('.navbar-custom').classList.toggle('shadow-lg', window.scrollY > 50) });
+
+            // Reveal
+            const observer = new IntersectionObserver(e => e.forEach(el => el.isIntersecting && el.target.classList.add('active')));
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Form
+            document.getElementById('applyForm').addEventListener('submit', e => {
+                e.preventDefault(); const b = e.target.querySelector('button'), t = b.innerHTML;
+                b.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...'; b.disabled = true;
+                setTimeout(() => { alert('🎉 Applied successfully! Reply in 24h.'); e.target.reset(); b.innerHTML = t; b.disabled = false }, 1500);
+            });
+
+            // Domain clicks
+            document.addEventListener('click', e => {
+                if (e.target.classList.contains('explore-btn')) {
+                    document.getElementById('domainSelect').value = e.target.dataset.domain;
+                    document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            // Chatbot
+            document.getElementById('chatToggle').addEventListener('click', () => document.getElementById('chatbot').classList.add('active'));
+            document.getElementById('chatClose').addEventListener('click', () => document.getElementById('chatbot').classList.remove('active'));
+        });
+
+        // AI Chatbot FAQ
+        const faq = [["duration", "6 weeks intensive program"], ["domains", "19 domains - web, mobile, data science, AI, etc."], ["placement", "95% placement rate with 500+ companies"], ["stipend", "Performance-based stipend"], ["eligibility", "Any graduate/postgraduate"], ["support", "24/7 mentor support"]];
+        document.getElementById('chatSend').addEventListener('click', sendMessage);
+        document.getElementById('chatInput').addEventListener('keypress', e => e.key === 'Enter' && sendMessage());
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput'), msg = input.value.trim();
+            if (!msg) return;
+            addMessage(msg, 'user'); input.value = '';
+            setTimeout(() => reply(msg.toLowerCase()), 800);
+        }
+
+        function addMessage(text, type) {
+            const msgs = document.getElementById('chatMessages'), div = document.createElement('div');
+            div.className = `message ${type}`; div.textContent = text;
+            msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function reply(q) {
+            let r = "Great question! ";
+            for (let f of faq) if (q.includes(f[0])) { r += f[1]; break; }
+            else r += "InternSpark offers 19 domains with 95% placement. Ask about specific domains!";
+            addMessage(r, 'bot');
+        }
+    </script>
+</body>
+
+</html>
